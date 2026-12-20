@@ -6,75 +6,138 @@
 <title>JESUS AI</title>
 
 <style>
+* { box-sizing: border-box; }
+
 body {
-  margin: 0;
-  background: linear-gradient(135deg,#07152d,#172f50);
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
+ margin: 0;
+ background: #07152d;
+ color: white;
+ font-family: Arial, sans-serif;
+ text-align: center;
 }
 
-.container {
-  padding: 45px 20px;
+header {
+ padding: 25px 10px;
+ color: #e9c878;
+ font-size: 32px;
+ font-weight: bold;
 }
 
-h1 {
-  color: #e9c878;
-  font-size: 42px;
-}
+.subtitle { color: #ccc; }
 
-.subtitle {
-  color: #ddd;
-  font-size: 18px;
+.hero {
+ padding: 35px 20px;
 }
 
 .avatar {
-  font-size: 100px;
-  margin: 30px;
+ font-size: 100px;
+ margin: 20px;
+}
+
+h2 { color: #e9c878; }
+
+.chat {
+ max-width: 500px;
+ margin: auto;
+ padding: 20px;
+}
+
+#messages {
+ min-height: 100px;
+ padding: 15px;
+ background: #102747;
+ border-radius: 15px;
+ margin-bottom: 15px;
+ text-align: left;
+}
+
+input {
+ width: 70%;
+ padding: 13px;
+ border-radius: 10px;
+ border: none;
 }
 
 button {
-  background: #e9c878;
-  color: #10203a;
-  border: none;
-  padding: 15px 35px;
-  border-radius: 30px;
-  font-size: 17px;
-  font-weight: bold;
+ padding: 13px;
+ background: #e9c878;
+ border: none;
+ border-radius: 10px;
+ margin: 5px;
+ font-weight: bold;
 }
 
 footer {
-  margin-top: 60px;
-  color: #aaa;
+ margin-top: 40px;
+ padding: 20px;
+ color: #aaa;
 }
 </style>
 </head>
 
 <body>
-<div class="container">
 
-<h1>JESUS AI</h1>
+<header>JESUS AI</header>
 
-<p class="subtitle">
-Intelligence for Humanity
-</p>
+<p class="subtitle">INTELLIGENCE FOR HUMANITY</p>
 
+<section class="hero">
 <div class="avatar">✝️</div>
-
 <h2>Добро пожаловать!</h2>
+<p>Искусственный интеллект во благо человечества.</p>
+</section>
 
-<p>
-Искусственный интеллект во благо человечества.
-</p>
+<div class="chat">
+<div id="messages">
+<b>JESUS AI:</b> Здравствуйте! Чем я могу вам помочь?
+</div>
 
-<button onclick="alert('JESUS AI скоро будет готов!')">
-Начать общение
-</button>
+<input id="question" placeholder="Напишите сообщение...">
+
+<button onclick="sendMessage()">Отправить</button>
+<br>
+<button onclick="startVoice()">🎙️ Голос</button>
+</div>
 
 <footer>
 Помощь • Наука • Мир • Знания
+<br><br>
+JESUS AI © 2026
 </footer>
 
-</div>
+<script>
+function sendMessage() {
+ let input = document.getElementById("question");
+ let box = document.getElementById("messages");
+
+ if (!input.value.trim()) return;
+
+ box.innerHTML += "<p><b>Вы:</b> " + 
+ input.value.replace(/[&<>"']/g, function(c) {
+ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+ }) + "</p>";
+
+ box.innerHTML += "<p><b>JESUS AI:</b> Спасибо за сообщение! Настоящий ИИ скоро будет подключён.</p>";
+
+ input.value = "";
+}
+
+function startVoice() {
+ if (!("webkitSpeechRecognition" in window)) {
+ alert("Голосовое распознавание пока не поддерживается браузером.");
+ return;
+ }
+
+ let recognition = new webkitSpeechRecognition();
+ recognition.lang = "ru-RU";
+ recognition.start();
+
+ recognition.onresult = function(event) {
+ document.getElementById("question").value =
+ event.results[0][0].transcript;
+ };
+}
+</script>
+
 </body>
 </html>
